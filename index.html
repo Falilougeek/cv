@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Falilou FALL — CTO | Curriculum Vitae</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#0f1b2d;--navy-light:#1a2d47;--blue:#2563eb;--blue-light:#3b82f6;
+--gold:#d4a843;--gold-light:#e8c56d;--gold-dark:#b8912f;
+--bg:#fafbfd;--card:#ffffff;--text:#1e293b;--text-light:#64748b;
+--border:#e2e8f0;--accent-bg:#f0f4ff;
+--transition:0.4s cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+
+/* SCROLL PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--blue));z-index:1001;transition:width 0.1s linear}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;backdrop-filter:blur(20px);background:rgba(15,27,45,0.92);border-bottom:1px solid rgba(212,168,67,0.15);transition:transform 0.3s}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0.6rem 2rem}
+.nav-brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:#fff;letter-spacing:0.5px}
+.nav-brand span{color:var(--gold)}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.3px;transition:color 0.3s;text-transform:uppercase}
+.nav-links a:hover{color:var(--gold)}
+.lang-switch{display:flex;gap:0;border:1px solid rgba(212,168,67,0.4);border-radius:6px;overflow:hidden;margin-left:1rem}
+.lang-btn{padding:0.35rem 0.8rem;font-size:0.75rem;font-weight:600;cursor:pointer;background:transparent;color:rgba(255,255,255,0.6);border:none;transition:all 0.3s;letter-spacing:1px}
+.lang-btn.active{background:var(--gold);color:var(--navy)}
+.lang-btn:hover:not(.active){color:#fff}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 50%,#0c2340 100%);min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:4rem}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:80%;height:200%;background:radial-gradient(circle,rgba(37,99,235,0.08) 0%,transparent 60%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,var(--bg),transparent);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px;opacity:0.5}
+.hero-content{max-width:1200px;margin:0 auto;padding:4rem 2rem;position:relative;z-index:1}
+.hero-tag{display:inline-block;font-size:0.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,168,67,0.3);padding:0.4rem 1.2rem;border-radius:40px;margin-bottom:2rem;opacity:0;animation:fadeUp 0.8s 0.2s forwards}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:900;color:#fff;line-height:1.05;margin-bottom:0.8rem;opacity:0;animation:fadeUp 0.8s 0.4s forwards}
+.hero-name span{background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title{font-size:clamp(1.1rem,2.5vw,1.6rem);color:rgba(255,255,255,0.7);font-weight:300;margin-bottom:2rem;opacity:0;animation:fadeUp 0.8s 0.6s forwards}
+.hero-title strong{color:var(--gold-light);font-weight:600}
+.hero-stats{display:flex;gap:3rem;flex-wrap:wrap;margin-top:2rem;opacity:0;animation:fadeUp 0.8s 0.8s forwards}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold);display:block}
+.hero-stat-label{font-size:0.8rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:2px;margin-top:0.2rem}
+.hero-contact{display:flex;gap:2rem;flex-wrap:wrap;margin-top:3rem;opacity:0;animation:fadeUp 0.8s 1s forwards}
+.hero-contact a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9rem;display:flex;align-items:center;gap:0.5rem;transition:color 0.3s}
+.hero-contact a:hover{color:var(--gold)}
+.hero-contact a svg{width:18px;height:18px;fill:currentColor}
+
+/* SECTIONS */
+.section{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+.section-header{display:flex;align-items:center;gap:1rem;margin-bottom:3rem}
+.section-num{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--gold);font-weight:500;letter-spacing:1px}
+.section-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy)}
+.section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:3rem}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--blue),var(--border))}
+.timeline-item{position:relative;margin-bottom:3rem;opacity:0;transform:translateY(30px);transition:all 0.6s cubic-bezier(0.16,1,0.3,1)}
+.timeline-item.visible{opacity:1;transform:translateY(0)}
+.timeline-dot{position:absolute;left:-3rem;top:0.5rem;width:18px;height:18px;border-radius:50%;border:3px solid var(--gold);background:var(--card);z-index:1;transition:all 0.3s}
+.timeline-item:hover .timeline-dot{background:var(--gold);transform:scale(1.2)}
+.timeline-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:all 0.3s;position:relative;overflow:hidden}
+.timeline-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom,var(--gold),var(--blue));border-radius:4px 0 0 4px;opacity:0;transition:opacity 0.3s}
+.timeline-card:hover{box-shadow:0 8px 30px rgba(0,0,0,0.08);border-color:var(--gold);transform:translateX(4px)}
+.timeline-card:hover::before{opacity:1}
+.timeline-period{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--gold);font-weight:500;letter-spacing:1px;margin-bottom:0.5rem}
+.timeline-role{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--navy);margin-bottom:0.3rem}
+.timeline-company{font-size:0.95rem;color:var(--blue);font-weight:600;margin-bottom:1rem}
+.timeline-desc{font-size:0.9rem;color:var(--text-light);line-height:1.7}
+.timeline-desc ul{list-style:none;padding:0}
+.timeline-desc li{padding:0.3rem 0;padding-left:1.5rem;position:relative}
+.timeline-desc li::before{content:'';position:absolute;left:0;top:0.7rem;width:8px;height:2px;background:var(--gold)}
+.timeline-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem}
+.tag{font-size:0.7rem;padding:0.25rem 0.7rem;border-radius:20px;background:var(--accent-bg);color:var(--blue);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;border:1px solid rgba(37,99,235,0.1)}
+
+/* PROJECTS GRID */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:1.5rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:all 0.4s;position:relative;overflow:hidden;cursor:default}
+.project-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--blue));transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.project-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.08);transform:translateY(-4px)}
+.project-card:hover::after{transform:scaleX(1)}
+.project-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:0.3rem}
+.project-client{font-size:0.8rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.7rem}
+.project-desc{font-size:0.88rem;color:var(--text-light);line-height:1.6}
+
+/* EXPERTISE CARDS */
+.expertise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.expertise-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:all 0.4s}
+.expertise-card:hover{box-shadow:0 8px 30px rgba(0,0,0,0.08);border-color:var(--gold)}
+.expertise-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem}
+.expertise-card:nth-child(1) .expertise-icon{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
+.expertise-card:nth-child(2) .expertise-icon{background:linear-gradient(135deg,#dc2626,#f97316);color:#fff}
+.expertise-card:nth-child(3) .expertise-icon{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
+.expertise-card:nth-child(4) .expertise-icon{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff}
+.expertise-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:0.8rem}
+.expertise-techs{display:flex;flex-wrap:wrap;gap:0.4rem}
+.expertise-techs .tag{font-size:0.65rem;background:#f1f5f9;color:var(--text-light);border-color:#e2e8f0}
+
+/* CONFERENCES */
+.conf-list{display:flex;flex-direction:column;gap:1rem}
+.conf-item{display:flex;align-items:flex-start;gap:1.5rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:all 0.3s}
+.conf-item:hover{border-color:var(--gold);box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+.conf-year{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--gold);font-weight:600;white-space:nowrap;min-width:4rem}
+.conf-details{flex:1}
+.conf-name{font-weight:600;color:var(--navy);margin-bottom:0.2rem}
+.conf-desc{font-size:0.88rem;color:var(--text-light)}
+
+/* EDUCATION & CERTS */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:all 0.3s}
+.edu-card:hover{border-color:var(--blue)}
+.edu-period{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--gold);margin-bottom:0.3rem}
+.edu-title{font-weight:700;color:var(--navy);margin-bottom:0.2rem}
+.edu-school{font-size:0.88rem;color:var(--text-light)}
+.certs-grid{display:flex;flex-wrap:wrap;gap:0.8rem;margin-top:1rem}
+.cert{display:flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:var(--gold);padding:0.6rem 1.2rem;border-radius:8px;font-size:0.8rem;font-weight:600;transition:transform 0.3s}
+.cert:hover{transform:translateY(-2px)}
+.cert svg{width:16px;height:16px;fill:var(--gold)}
+
+/* TRAINING */
+.training-grid{display:flex;flex-direction:column;gap:1rem}
+
+/* FOOTER */
+.footer{background:var(--navy);color:rgba(255,255,255,0.6);text-align:center;padding:3rem 2rem;font-size:0.85rem}
+.footer a{color:var(--gold);text-decoration:none}
+.footer-name{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;margin-bottom:0.5rem}
+
+/* PRINT */
+@media print{
+  .nav,.scroll-progress,.lang-switch{display:none!important}
+  .hero{min-height:auto;padding:2rem;break-after:page}
+  .timeline-item{opacity:1!important;transform:none!important}
+  .section{padding:2rem 1rem}
+  body{font-size:11pt}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links a:not(.print-btn){display:none}
+  .hero-stats{gap:1.5rem}
+  .hero-stat-num{font-size:2rem}
+  .timeline{padding-left:2rem}
+  .timeline::before{left:4px}
+  .timeline-dot{left:-2rem;width:14px;height:14px}
+  .projects-grid,.expertise-grid,.edu-grid{grid-template-columns:1fr}
+  .section{padding:3rem 1rem}
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">FALILOU <span>FALL</span></div>
+    <div class="nav-links">
+      <a href="#experience" data-fr="Expérience" data-en="Experience">Expérience</a>
+      <a href="#projects" data-fr="Projets" data-en="Projects">Projets</a>
+      <a href="#expertise" data-fr="Expertise" data-en="Expertise">Expertise</a>
+      <a href="#conferences" data-fr="Conférences" data-en="Conferences">Conférences</a>
+      <a href="#education" data-fr="Formation" data-en="Education">Formation</a>
+      <a href="javascript:window.print()" class="print-btn" style="color:var(--gold)">⎙ PDF</a>
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('fr')" id="btn-fr">FR</button>
+        <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag" data-fr="Curriculum Vitae" data-en="Curriculum Vitae">Curriculum Vitae</div>
+    <h1 class="hero-name">FALILOU<br><span>FALL.</span></h1>
+    <p class="hero-title">
+      <strong data-fr="Directeur Technique (CTO)" data-en="Chief Technology Officer (CTO)">Directeur Technique (CTO)</strong><br>
+      <span data-fr="PMP® | MBA | Scrum Master | IA & Automation | Innovation | +14 ans d'expérience" data-en="PMP® | MBA | Scrum Master | AI & Automation | Innovation | 14+ years of experience">PMP® | MBA | Scrum Master | IA & Automation | Innovation | +14 ans d'expérience</span>
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num" data-count="14">0</span><span class="hero-stat-label" data-fr="Années d'expérience" data-en="Years of Experience">Années d'expérience</span></div>
+      <div class="hero-stat"><span class="hero-stat-num" data-count="40000">0</span><span class="hero-stat-label" data-fr="Collaborateurs accompagnés indirectement" data-en="Employees Supported Indirectly">Collaborateurs accompagnés indirectement</span></div>
+      <div class="hero-stat"><span class="hero-stat-num" data-count="4800">0</span><span class="hero-stat-label" data-fr="Équipements monitorés" data-en="Devices Monitored">Équipements monitorés</span></div>
+      <div class="hero-stat"><span class="hero-stat-num" data-count="6">0</span><span class="hero-stat-label" data-fr="Certifications" data-en="Certifications">Certifications</span></div>
+    </div>
+    <div class="hero-contact">
+      <a href="mailto:falilou44@gmail.com"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>falilou44@gmail.com</a>
+      <a href="tel:+212635908137"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>+212 635 908 137</a>
+      <a href="https://www.linkedin.com/in/falilou-fall-pmp-%C2%AE-a1151060/" target="_blank"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTIVE SUMMARY -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title" data-fr="Profil Exécutif" data-en="Executive Summary">Profil Exécutif</h2>
+    <div class="section-line"></div>
+  </div>
+  <div style="max-width:900px;font-size:1.05rem;line-height:1.8;color:var(--text-light)">
+    <p data-fr="Leader visionnaire et Directeur Technique (CTO) certifié PMP® et Scrum Master, avec plus de 14 ans d'expérience dans les technologies de l'information. Expert en pilotage stratégique de business units, conception de plateformes innovantes (IA Générative, Cybersécurité, Data, Cloud & Infrastructure) et conduite de transformations digitales à grande échelle." data-en="Visionary leader and Chief Technology Officer (CTO), PMP® certified and Scrum Master, with over 14 years of experience in information technology. Expert in strategic business unit management, innovative platform design (Generative AI, Cybersecurity, Data, Cloud & Infrastructure) and large-scale digital transformation.">Leader visionnaire et Directeur Technique (CTO) certifié PMP® et Scrum Master, avec plus de 14 ans d'expérience dans les technologies de l'information. Expert en pilotage stratégique de business units, conception de plateformes innovantes (IA Générative, Cybersécurité, Data, Cloud & Infrastructure) et conduite de transformations digitales à grande échelle.</p>
+    <br>
+    <p data-fr="Reconnu pour sa capacité à structurer des pôles d'expertise, délivrer des projets complexes pour des clients institutionnels et privés, et encadrer des équipes pluridisciplinaires de haut niveau. Intervenant régulier dans les conférences internationales sur l'IA et les technologies émergentes." data-en="Recognized for building centers of expertise, delivering complex projects for institutional and private clients, and leading high-performing multidisciplinary teams. Regular speaker at international conferences on AI and emerging technologies.">Reconnu pour sa capacité à structurer des pôles d'expertise, délivrer des projets complexes pour des clients institutionnels et privés, et encadrer des équipes pluridisciplinaires de haut niveau. Intervenant régulier dans les conférences internationales sur l'IA et les technologies émergentes.</p>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title" data-fr="Expériences Professionnelles" data-en="Professional Experience">Expériences Professionnelles</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <!-- AISHORE -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-period" data-fr="Janvier 2026 — Aujourd'hui" data-en="January 2026 — Present">Janvier 2026 — Aujourd'hui</div>
+        <div class="timeline-role" data-fr="Directeur Technique (CTO)" data-en="Chief Technology Officer (CTO)">Directeur Technique (CTO)</div>
+        <div class="timeline-company">Aishore — Casablanca</div>
+        <div class="timeline-desc">
+          <ul>
+            <li data-fr="Structuration et pilotage de 4 domaines d'expertise : Automatisation, Data, Intelligence Artificielle et Cybersécurité." data-en="Established and managed 4 domains of expertise: Automation, Data, Artificial Intelligence and Cybersecurity.">Structuration et pilotage de 4 domaines d'expertise : Automatisation, Data, Intelligence Artificielle et Cybersécurité.</li>
+            <li data-fr="Direction d'une équipe de 15 à 30 collaborateurs (développeurs, data engineers, analystes, experts sécurité)." data-en="Leading a team of 15 to 30 professionals (developers, data engineers, analysts, security experts).">Direction d'une équipe de 15 à 30 collaborateurs (développeurs, data engineers, analystes, experts sécurité).</li>
+            <li data-fr="Conception et livraison de 2 plateformes dédiées à la finance pour les clients Barnes et Monéta : dashboard décisionnel, modules de levée de fonds, chatbot IA, comparaison multi-fichiers, module BWO d'actualités financières, module de web scraping analytique." data-en="Designed and delivered 2 finance-dedicated platforms for Barnes and Monéta clients: decision dashboard, fundraising modules, AI chatbot, multi-file comparison, BWO financial news module, analytical web scraping module.">Conception et livraison de 2 plateformes dédiées à la finance pour les clients Barnes et Monéta : dashboard décisionnel, modules de levée de fonds, chatbot IA, comparaison multi-fichiers, module BWO d'actualités financières, module de web scraping analytique.</li>
+          </ul>
+        </div>
+        <div class="timeline-tags"><span class="tag">IA</span><span class="tag">Data</span><span class="tag">Finance</span><span class="tag">Chatbot</span><span class="tag">Web Scraping</span></div>
+      </div>
+    </div>
+
+    <!-- MANAGER BU R&D -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-period">2024 — 2025</div>
+        <div class="timeline-role" data-fr="Manager Business Unit Recherche & Développement" data-en="R&D Business Unit Manager">Manager Business Unit Recherche & Développement</div>
+        <div class="timeline-company">Intelcia IT Solutions — Casablanca</div>
+        <div class="timeline-desc">
+          <ul>
+            <li data-fr="Pilotage stratégique de la BU R&D : définition de la roadmap, gestion du budget et garantie de la rentabilité." data-en="Strategic management of R&D BU: roadmap definition, budget management, profitability assurance.">Pilotage stratégique de la BU R&D : définition de la roadmap, gestion du budget et garantie de la rentabilité.</li>
+            <li data-fr="Direction de la conception et de l'implémentation de nouvelles plateformes et services IT (IA Générative, Cloud, Cybersécurité)." data-en="Led the design and implementation of new IT platforms and services (Generative AI, Cloud, Cybersecurity).">Direction de la conception et de l'implémentation de nouvelles plateformes et services IT (IA Générative, Cloud, Cybersécurité).</li>
+            <li data-fr="Optimisation du Time To Market et du ROI des projets R&D." data-en="Time to Market and ROI optimization for R&D projects.">Optimisation du Time To Market et du ROI des projets R&D.</li>
+          </ul>
+        </div>
+        <div class="timeline-tags"><span class="tag">R&D</span><span class="tag">Management</span><span class="tag">Strategy</span></div>
+      </div>
+    </div>
+
+    <!-- TEAM LEADER R&D -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-period">2021 — 2024</div>
+        <div class="timeline-role" data-fr="Team Leader Recherche & Développement" data-en="R&D Team Leader">Team Leader Recherche & Développement</div>
+        <div class="timeline-company">Intelcia IT Solutions — Casablanca</div>
+        <div class="timeline-desc">
+          <ul>
+            <li data-fr="Mise en production du SOC Next-Generation pour Intelcia Group : +1 500 équipements monitorés, équipe DevSecOps et analystes N1, N2, N3." data-en="Deployed Next-Generation SOC into production for Intelcia Group: 1,500+ monitored devices, DevSecOps team and L1, L2, L3 analysts.">Mise en production du SOC Next-Generation pour Intelcia Group : +1 500 équipements monitorés, équipe DevSecOps et analystes N1, N2, N3.</li>
+            <li data-fr="Formation de la DGSN du Maroc à Rabat sur l'outil de supervision, déploiement et migration (2023, 2024)." data-en="Training for Morocco's DGSN (National Police) in Rabat on supervision tools, deployment and migration (2023, 2024).">Formation de la DGSN du Maroc à Rabat sur l'outil de supervision, déploiement et migration (2023, 2024).</li>
+            <li data-fr="Encadrement et développement des compétences d'une équipe R&D pluridisciplinaire." data-en="Managed and developed skills of a multidisciplinary R&D team.">Encadrement et développement des compétences d'une équipe R&D pluridisciplinaire.</li>
+          </ul>
+        </div>
+        <div class="timeline-tags"><span class="tag">SOC</span><span class="tag">DevSecOps</span><span class="tag">Team Leadership</span></div>
+      </div>
+    </div>
+
+    <!-- DEVOPS & CLOUD -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-period">2020 — 2021</div>
+        <div class="timeline-role" data-fr="Ingénieur DevOps & Cloud" data-en="DevOps & Cloud Engineer">Ingénieur DevOps & Cloud</div>
+        <div class="timeline-company">Intelcia IT Solutions — Client SFR Business</div>
+        <div class="timeline-desc">
+          <ul>
+            <li data-fr="Conception et déploiement d'architecture Cloud sur AWS et Azure. CI/CD (Jenkins, GitLab CI/CD, AWS CodePipeline)." data-en="Designed and deployed Cloud architecture on AWS and Azure. CI/CD (Jenkins, GitLab CI/CD, AWS CodePipeline).">Conception et déploiement d'architecture Cloud sur AWS et Azure. CI/CD (Jenkins, GitLab CI/CD, AWS CodePipeline).</li>
+            <li data-fr="Refonte complète et migration de Solarwinds : +4 800 équipements monitorés. Migration On-Premise vers AWS." data-en="Complete Solarwinds overhaul and migration: 4,800+ monitored devices. On-Premise to AWS migration.">Refonte complète et migration de Solarwinds : +4 800 équipements monitorés. Migration On-Premise vers AWS.</li>
+            <li data-fr="Infrastructure as Code (Terraform, Ansible, CloudFormation). Formation DGSN (2020)." data-en="Infrastructure as Code (Terraform, Ansible, CloudFormation). DGSN training (2020).">Infrastructure as Code (Terraform, Ansible, CloudFormation). Formation DGSN (2020).</li>
+          </ul>
+        </div>
+        <div class="timeline-tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Terraform</span><span class="tag">CI/CD</span></div>
+      </div>
+    </div>
+
+    <!-- RÉSEAUX & SYSTÈMES -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-period">2018 — 2020</div>
+        <div class="timeline-role" data-fr="Ingénieur Réseaux & Systèmes" data-en="Network & Systems Engineer">Ingénieur Réseaux & Systèmes</div>
+        <div class="timeline-company">DSI Intelcia Group — Casablanca</div>
+        <div class="timeline-desc">
+          <ul>
+            <li data-fr="Administration des infrastructures : Active Directory, DHCP, GPO, Cisco, VLANs." data-en="Infrastructure administration: Active Directory, DHCP, GPO, Cisco, VLANs.">Administration des infrastructures : Active Directory, DHCP, GPO, Cisco, VLANs.</li>
+            <li data-fr="Pilotage de la mise en place du télétravail chez Intelcia Group (40 000+ collaborateurs, 85+ sites) lors du Covid-19." data-en="Led the deployment of remote work tools at Intelcia Group (40,000+ employees, 85+ sites) during Covid-19.">Pilotage de la mise en place du télétravail chez Intelcia Group (40 000+ collaborateurs, 85+ sites) lors du Covid-19.</li>
+          </ul>
+        </div>
+        <div class="timeline-tags"><span class="tag">Cisco</span><span class="tag">Active Directory</span><span class="tag">COVID Remote</span></div>
+      </div>
+    </div>
+
+    <!-- TECHNICIEN SUPPORT -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-period">2017 — 2018</div>
+        <div class="timeline-role" data-fr="Technicien Support IT Niveau 2" data-en="IT Support Technician Level 2">Technicien Support IT Niveau 2</div>
+        <div class="timeline-company">DSI Intelcia Group — Casablanca</div>
+        <div class="timeline-desc">
+          <ul>
+            <li data-fr="Maintenance du parc informatique, administration systèmes et réseaux, gestion des tickets critiques." data-en="IT equipment maintenance, systems and network administration, critical ticket management.">Maintenance du parc informatique, administration systèmes et réseaux, gestion des tickets critiques.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFERENT TECHNIQUE -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-period">2012 — 2017</div>
+        <div class="timeline-role" data-fr="Référent Technique SFR Belgique" data-en="Technical Referent SFR Belgium">Référent Technique SFR Belgique</div>
+        <div class="timeline-company">CRM Intelcia Group</div>
+        <div class="timeline-desc">
+          <ul>
+            <li data-fr="Support technique multi-services N1 & N2. Coaching des chargés de clientèle. Animation des comités de production." data-en="Multi-service L1 & L2 technical support. Customer advisor coaching. Production committee coordination.">Support technique multi-services N1 & N2. Coaching des chargés de clientèle. Animation des comités de production.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects" style="background:#f8fafc;padding-left:0;padding-right:0;max-width:100%">
+  <div style="max-width:1200px;margin:0 auto;padding:0 2rem">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title" data-fr="Projets Majeurs" data-en="Major Projects">Projets Majeurs</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-name" data-fr="Plateformes Finance Barnes & Monéta" data-en="Finance Platforms Barnes & Monéta">Plateformes Finance Barnes & Monéta</div>
+        <div class="project-client">Aishore — 2026</div>
+        <div class="project-desc" data-fr="Deux plateformes dédiées à la finance : dashboard décisionnel, levée de fonds, chatbot IA, comparaison de fichiers, actualités BWO, web scraping analytique." data-en="Two finance-dedicated platforms: decision dashboard, fundraising, AI chatbot, file comparison, BWO financial news, analytical web scraping.">Deux plateformes dédiées à la finance : dashboard décisionnel, levée de fonds, chatbot IA, comparaison de fichiers, actualités BWO, web scraping analytique.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-name">HORIZON</div>
+        <div class="project-client">Intelcia Group & Intelcia IT Solutions</div>
+        <div class="project-desc" data-fr="Plateforme d'IA Générative dédiée aux opérations IT." data-en="Generative AI platform dedicated to IT operations.">Plateforme d'IA Générative dédiée aux opérations IT.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-name">HARMONY</div>
+        <div class="project-client">Intelcia IT Solutions</div>
+        <div class="project-desc" data-fr="Plateforme RH : Employés, Paie, CV Tech, Exit Interview, Gestion des périodes d'essai avec notifications." data-en="HR platform: Employees, Payroll, CV Tech, Exit Interview, Probation management with notifications.">Plateforme RH : Employés, Paie, CV Tech, Exit Interview, Gestion des périodes d'essai avec notifications.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-name">SOC Next-Generation</div>
+        <div class="project-client" data-fr="Intelcia Group — Production" data-en="Intelcia Group — Production">Intelcia Group — Production</div>
+        <div class="project-desc" data-fr="Surveillance proactive des menaces. +1 500 équipements, équipe DevSecOps, analystes N1/N2/N3. Architecture proactive, automatisée, intelligente." data-en="Proactive threat monitoring. 1,500+ devices, DevSecOps team, L1/L2/L3 analysts. Proactive, automated, intelligent architecture.">Surveillance proactive des menaces. +1 500 équipements, équipe DevSecOps, analystes N1/N2/N3. Architecture proactive, automatisée, intelligente.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-name" data-fr="Voicebot Mawidii" data-en="Mawidii Voicebot">Voicebot Mawidii</div>
+        <div class="project-client" data-fr="POC — ADD (Agence Digitale de Développement)" data-en="POC — ADD (Digital Development Agency)">POC — ADD (Agence Digitale de Développement)</div>
+        <div class="project-desc" data-fr="Plateforme de prise de rendez-vous vocale pour faciliter l'accès aux services pour tous les citoyens." data-en="Voice-based appointment scheduling platform to provide accessible services to all citizens.">Plateforme de prise de rendez-vous vocale pour faciliter l'accès aux services pour tous les citoyens.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-name" data-fr="Voicebot Ministère de la Justice" data-en="Ministry of Justice Voicebot">Voicebot Ministère de la Justice</div>
+        <div class="project-client">POC</div>
+        <div class="project-desc" data-fr="Recueil des déclarations des citoyens avec traduction automatique en PV arabe classique." data-en="Citizen statement collection with automatic translation into formal Arabic police reports.">Recueil des déclarations des citoyens avec traduction automatique en PV arabe classique.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-name" data-fr="Digitalisation Casier Judiciaire" data-en="Criminal Record Digitalization">Digitalisation Casier Judiciaire</div>
+        <div class="project-client" data-fr="Maroc — 2022" data-en="Morocco — 2022">Maroc — 2022</div>
+        <div class="project-desc" data-fr="Mise en place de la digitalisation des demandes de casier judiciaire au Maroc." data-en="Implementation of criminal record request digitalization in Morocco.">Mise en place de la digitalisation des demandes de casier judiciaire au Maroc.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-name" data-fr="Migration Solarwinds" data-en="Solarwinds Migration">Migration Solarwinds</div>
+        <div class="project-client">Intelcia Group — 2020</div>
+        <div class="project-desc" data-fr="Refonte de bout en bout et migration vers AWS. +4 800 équipements sur 85+ sites." data-en="Complete end-to-end overhaul and AWS migration. 4,800+ devices across 85+ sites.">Refonte de bout en bout et migration vers AWS. +4 800 équipements sur 85+ sites.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-name" data-fr="Déploiement Télétravail Covid-19" data-en="Covid-19 Remote Work Deployment">Déploiement Télétravail Covid-19</div>
+        <div class="project-client">Intelcia Group — 2019-2020</div>
+        <div class="project-desc" data-fr="Pilotage du télétravail pour +40 000 collaborateurs sur 85+ sites avec passations sur site." data-en="Remote work deployment for 40,000+ employees across 85+ sites with on-site handovers.">Pilotage du télétravail pour +40 000 collaborateurs sur 85+ sites avec passations sur site.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="section" id="expertise">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title" data-fr="Domaines d'Expertise" data-en="Areas of Expertise">Domaines d'Expertise</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <div class="expertise-icon">🤖</div>
+      <div class="expertise-name" data-fr="Intelligence Artificielle & IA Générative" data-en="Artificial Intelligence & Generative AI">Intelligence Artificielle & IA Générative</div>
+      <div class="expertise-techs">
+        <span class="tag">Transformers</span><span class="tag">GANs</span><span class="tag">Diffusion Models</span>
+        <span class="tag">TensorFlow</span><span class="tag">Hugging Face</span><span class="tag">GPT</span>
+        <span class="tag">BERT</span><span class="tag">LLaMA</span><span class="tag">DALL·E</span>
+        <span class="tag">Stable Diffusion</span><span class="tag">OpenAI API</span><span class="tag">NLP</span>
+      </div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🛡️</div>
+      <div class="expertise-name" data-fr="Cybersécurité" data-en="Cybersecurity">Cybersécurité</div>
+      <div class="expertise-techs">
+        <span class="tag">SOC</span><span class="tag">SIEM</span><span class="tag">Wazuh</span>
+        <span class="tag">Suricata</span><span class="tag">Cortex</span><span class="tag">TheHive</span>
+        <span class="tag">MISP</span><span class="tag">Shuffle (SOAR)</span><span class="tag">MITRE ATT&CK</span>
+        <span class="tag">Pentesting</span><span class="tag">Red Team</span><span class="tag">ISO 27001</span>
+      </div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">📊</div>
+      <div class="expertise-name">Data & Analytics</div>
+      <div class="expertise-techs">
+        <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span>
+        <span class="tag">SQL Server</span><span class="tag">ETL</span><span class="tag">Web Scraping</span>
+        <span class="tag">Dashboards</span><span class="tag">Business Intelligence</span>
+        <span class="tag">Data Analysis</span>
+      </div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">☁️</div>
+      <div class="expertise-name">Infrastructure, Cloud & DevOps</div>
+      <div class="expertise-techs">
+        <span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">Ansible</span>
+        <span class="tag">Jenkins</span><span class="tag">GitLab CI/CD</span><span class="tag">Prometheus</span>
+        <span class="tag">Grafana</span><span class="tag">Cisco</span><span class="tag">Linux</span>
+        <span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Solarwinds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFERENCES -->
+<section class="section" id="conferences" style="background:#f8fafc;padding-left:0;padding-right:0;max-width:100%">
+  <div style="max-width:1200px;margin:0 auto;padding:0 2rem">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title" data-fr="Conférences & Keynotes" data-en="Conferences & Keynotes">Conférences & Keynotes</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="conf-list">
+      <div class="conf-item">
+        <div class="conf-year">2025</div>
+        <div class="conf-details">
+          <div class="conf-name" data-fr="Keynote « IA Agentique » — Salon Big Data & AI Paris 2025" data-en="Keynote 'Agentive AI' — Big Data & AI Paris 2025">Keynote « IA Agentique » — Salon Big Data & AI Paris 2025</div>
+          <div class="conf-desc" data-fr="Co-animée avec Fayçal EHLALI pour Intelcia IT Solutions — Paris Expo" data-en="Co-presented with Fayçal EHLALI for Intelcia IT Solutions — Paris Expo">Co-animée avec Fayçal EHLALI pour Intelcia IT Solutions — Paris Expo</div>
+        </div>
+      </div>
+      <div class="conf-item">
+        <div class="conf-year">2025</div>
+        <div class="conf-details">
+          <div class="conf-name">Africa IT Meetings 2025 — Marrakech</div>
+          <div class="conf-desc" data-fr="Présentation des solutions IT et IA d'Intelcia IT Solutions" data-en="IT and AI solutions showcase for Intelcia IT Solutions">Présentation des solutions IT et IA d'Intelcia IT Solutions</div>
+        </div>
+      </div>
+      <div class="conf-item">
+        <div class="conf-year">2023</div>
+        <div class="conf-details">
+          <div class="conf-name">Tech Show Paris 2023</div>
+          <div class="conf-desc" data-fr="Représentation d'Intelcia IT Solutions lors du salon technologique" data-en="Representing Intelcia IT Solutions at the technology expo">Représentation d'Intelcia IT Solutions lors du salon technologique</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRAINING DELIVERED -->
+    <div class="section-header" style="margin-top:3rem">
+      <span class="section-num">06</span>
+      <h2 class="section-title" data-fr="Formations Dispensées" data-en="Training Delivered">Formations Dispensées</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="conf-list">
+      <div class="conf-item">
+        <div class="conf-year">2025</div>
+        <div class="conf-details">
+          <div class="conf-name" data-fr="UMCHK — Université Virtuelle du Sénégal" data-en="UMCHK — Virtual University of Senegal">UMCHK — Université Virtuelle du Sénégal</div>
+          <div class="conf-desc" data-fr="Module de Cybersécurité" data-en="Cybersecurity Module">Module de Cybersécurité</div>
+        </div>
+      </div>
+      <div class="conf-item">
+        <div class="conf-year">2020-2024</div>
+        <div class="conf-details">
+          <div class="conf-name" data-fr="DGSN du Maroc — Rabat" data-en="Morocco's DGSN (National Police) — Rabat">DGSN du Maroc — Rabat</div>
+          <div class="conf-desc" data-fr="Formation sur l'outil de supervision, accompagnement au déploiement et à la migration (2020, 2023, 2024)" data-en="Supervision tool training, deployment and migration support (2020, 2023, 2024)">Formation sur l'outil de supervision, accompagnement au déploiement et à la migration (2020, 2023, 2024)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title" data-fr="Formation Académique" data-en="Education">Formation Académique</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-period">2024 — 2025</div>
+      <div class="edu-title">MBA Master Business Administration</div>
+      <div class="edu-school">HEM University / Paris-Dauphine / IAE-Paris-Sorbonne</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-period">2024 — 2025</div>
+      <div class="edu-title">Executive Program</div>
+      <div class="edu-school">UM6P University — Rabat</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-period">2011 — 2012</div>
+      <div class="edu-title" data-fr="Master 2 Réseaux & Télécoms" data-en="Master 2 Networks & Telecommunications">Master 2 Réseaux & Télécoms</div>
+      <div class="edu-school">A.G.I.F University</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-period">2010 — 2011</div>
+      <div class="edu-title" data-fr="Master 1 Réseaux & Télécoms" data-en="Master 1 Networks & Telecommunications">Master 1 Réseaux & Télécoms</div>
+      <div class="edu-school">A.G.I.F University</div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section-header" style="margin-top:3rem">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>PMP®</div>
+    <div class="cert"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Scrum Master</div>
+    <div class="cert"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>ITIL V4</div>
+    <div class="cert"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>CCNA / CCNP / CCNP Security</div>
+    <div class="cert"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>AWS Solutions Architect</div>
+    <div class="cert"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Azure Administrator</div>
+  </div>
+
+  <!-- LANGUAGES -->
+  <div class="section-header" style="margin-top:3rem">
+    <span class="section-num">09</span>
+    <h2 class="section-title" data-fr="Langues & Centres d'Intérêt" data-en="Languages & Interests">Langues & Centres d'Intérêt</h2>
+    <div class="section-line"></div>
+  </div>
+  <div style="display:flex;gap:3rem;flex-wrap:wrap">
+    <div>
+      <p style="font-weight:600;color:var(--navy);margin-bottom:0.5rem" data-fr="Langues" data-en="Languages">Langues</p>
+      <p style="color:var(--text-light)" data-fr="Français : Natif | Anglais : Professionnel" data-en="French: Native | English: Professional">Français : Natif | Anglais : Professionnel</p>
+    </div>
+    <div>
+      <p style="font-weight:600;color:var(--navy);margin-bottom:0.5rem" data-fr="Centres d'Intérêt" data-en="Interests">Centres d'Intérêt</p>
+      <p style="color:var(--text-light)" data-fr="Lecture & Écriture (Livre en cours : « Les clés pour une intégration réussie au Maroc »). Arts Martiaux : Taekwondo, Krav-Maga & Savate." data-en="Reading & Writing (Current book: 'Keys to a Successful Integration in Morocco'). Martial Arts: Taekwondo, Krav-Maga & Savate.">Lecture & Écriture (Livre en cours : « Les clés pour une intégration réussie au Maroc »). Arts Martiaux : Taekwondo, Krav-Maga & Savate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-name">Falilou FALL</div>
+  <p>falilou44@gmail.com | +212 635 908 137 | <a href="https://www.linkedin.com/in/falilou-fall-pmp-%C2%AE-a1151060/" target="_blank">LinkedIn</a></p>
+  <p style="margin-top:1rem;font-size:0.75rem;opacity:0.5">Casablanca, Maroc</p>
+</footer>
+
+<script>
+// LANGUAGE SWITCHING
+let currentLang = 'fr';
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + lang).classList.add('active');
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+}
+
+// SCROLL PROGRESS
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = (window.scrollY / h) * 100;
+  document.getElementById('scrollProgress').style.width = p + '%';
+});
+
+// ANIMATE COUNTERS
+function animateCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count);
+    const duration = 2000;
+    const start = performance.now();
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = target >= 1000 ? current.toLocaleString('fr-FR').replace(/\s/g, ' ') : current;
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = target >= 1000 ? target.toLocaleString('fr-FR').replace(/\s/g, ' ') + '+' : target;
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+// INTERSECTION OBSERVER FOR TIMELINE
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+  setTimeout(animateCounters, 500);
+});
+
+// SMOOTH SCROLL FOR NAV
+document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
